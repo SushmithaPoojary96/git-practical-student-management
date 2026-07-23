@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        a {
+            text-decoration: none;
+            margin-right: 10px;
+        }
+
+        .add-link {
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            padding: 10px;
+            border: 1px solid #ccc;
+            margin-bottom: 8px;
+        }
+
+        .actions {
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Student List</h2>
+
+    <a href="{{ url_for('add_student') }}" class="add-link">Add Student</a>
+
+    <ul>
+        {% for s in students %}
+            <li>
+                <strong>{{ s.name }}</strong> | 
+                Age: {{ s.age }} | 
+                Course: {{ s.course }}
+                
+                <div class="actions">
+                    <a href="{{ url_for('edit_student', id=s._id) }}">Edit</a>
+                    <a href="{{ url_for('delete_student', id=s._id) }}">Delete</a>
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>

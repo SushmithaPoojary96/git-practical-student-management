@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        form {
+            width: 300px;
+        }
+
+        div {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 5px;
+        }
+
+        button {
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h2>Edit Student</h2>
+
+    <form method="POST">
+
+        <div>
+            <label>Name:</label>
+            <input type="text" name="name" value="{{ student.name }}" required>
+        </div>
+
+        <div>
+            <label>Age:</label>
+            <input type="number" name="age" value="{{ student.age }}" required>
+        </div>
+
+        <div>
+            <label>Course:</label>
+            <input type="text" name="course" value="{{ student.course }}" required>
+        </div>
+
+        <button type="submit">Update</button>
+
+    </form>
+
+</body>
+</html>
